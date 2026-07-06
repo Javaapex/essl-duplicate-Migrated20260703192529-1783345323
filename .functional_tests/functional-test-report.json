@@ -1,0 +1,942 @@
+{
+  "jobId": "9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM",
+      "MOCK_MVC"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/all",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/get",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/profile",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "POST",
+        "path": "/add",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "PUT",
+        "path": "/update",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/delete",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "LoginPage"
+      },
+      {
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "ProfilePage"
+      },
+      {
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "RegistrationPage"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 41669,
+      "baseUrl": "https://java-apex-backend.onrender.com/api/functional-runtime/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca"
+    },
+    "_existing_tests_for_validation": {
+      "MOCK_MVC": [
+        "src/test/java/com/example/project/ProjectApplicationTests.java"
+      ]
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 6,
+      "uiRoutesDetected": 3,
+      "pagesAnalyzed": 6,
+      "message": "Generated from deep source analysis: 6 API endpoint(s), 3 UI route(s), 6 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "offline"
+    },
+    "tests": [
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage"
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage"
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ]
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage"
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ]
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "test@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage"
+      },
+      {
+        "name": "Spring Boot application context loads (com.example.project)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/",
+        "expectedStatus": 200,
+        "source_file": "SpringBootApplication",
+        "controller": "com.example.project"
+      },
+      {
+        "name": "MockMVC: GET /all returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/all",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: GET /get returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/get",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: GET /profile returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/profile",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: POST /add returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/add",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: PUT /update returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/update",
+        "expectedStatus": 200,
+        "method": "PUT",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      },
+      {
+        "name": "MockMVC: DELETE /delete returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/delete",
+        "expectedStatus": 200,
+        "method": "DELETE",
+        "source_file": "AuthController.java",
+        "controller": "AuthController"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "mockmvc/GeneratedMockMvcFunctionalTest.java",
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=36255",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v /tmp/migrations/workspace_restores/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca/tests-20260706-132909-a0e4286e/.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "docker run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:36255",
+    "containerBaseUrl": "http://127.0.0.1:36255",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (static_file_server server on https://java-apex-backend.onrender.com/api/functional-runtime/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca): 1 tests run, 0 passed, 1 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 41669,
+      "baseUrl": "http://localhost:41669",
+      "server_type": "static_file_server",
+      "serving_dir": "/tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/frontend/public",
+      "message": "Static file server started on port 41669 serving frontend/public",
+      "localBaseUrl": "http://localhost:41669",
+      "proxiedBaseUrl": "https://java-apex-backend.onrender.com/api/functional-runtime/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "status": "failed",
+        "executed": false,
+        "message": "Remote Playwright service did not become ready before warmup timeout.",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "test"
+        ],
+        "exit_code": 143,
+        "timed_out": true,
+        "duration_sec": 121.001,
+        "output": "",
+        "output_tail": "",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": false
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 50.907,
+        "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] ------------------------< com.example:project >-------------------------\n[INFO] Building project 0.0.1-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 0 resource from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\n[INFO] skip non existing resourceDirectory /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/src/test/resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  29.698 s\n[INFO] Finished at: 2026-07-06T13:39:39Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": " Copying 0 resource from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\n[INFO] skip non existing resourceDirectory /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/src/test/resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  29.698 s\n[INFO] Finished at: 2026-07-06T13:39:39Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 64.095,
+        "output": "refire/common-java5/3.1.2/common-java5-3.1.2.pom (2.8 kB at 14 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.1.2/surefire-junit-platform-3.1.2.jar\nProgress (1): 2.3/27 kB\rProgress (1): 5.0/27 kB\rProgress (1): 7.7/27 kB\rProgress (1): 10/27 kB \rProgress (1): 13/27 kB\rProgress (1): 16/27 kB\rProgress (1): 19/27 kB\rProgress (1): 21/27 kB\rProgress (1): 24/27 kB\rProgress (1): 27/27 kB\rProgress (1): 27 kB   \r                   \rDownloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.1.2/surefire-junit-platform-3.1.2.jar (27 kB at 68 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.1.2/common-java5-3.1.2.jar\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.9.2/junit-platform-engine-1.9.2.jar\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.9.2/junit-platform-commons-1.9.2.jar\nProgress (1): 2.3/18 kB\rProgress (1): 5.0/18 kB\rProgress (1): 7.7/18 kB\rProgress (1): 11/18 kB \rProgress (1): 15/18 kB\rProgress (1): 18 kB   \r                   \rDownloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.1.2/common-java5-3.1.2.jar (18 kB at 40 kB/s)\nProgress (1): 2.3/189 kB\rProgress (1): 5.0/189 kB\rProgress (1): 7.7/189 kB\rProgress (1): 10/189 kB \rProgress (1): 13/189 kB\rProgress (1): 16/189 kB\rProgress (1): 19/189 kB\rProgress (1): 21/189 kB\rProgress (1): 24/189 kB\rProgress (1): 27/189 kB\rProgress (1): 30/189 kB\rProgress (1): 32/189 kB\rProgress (2): 32/189 kB | 2.3/103 kB\rProgress (2): 35/189 kB | 2.3/103 kB\rProgress (2): 35/189 kB | 5.0/103 kB\rProgress (2): 38/189 kB | 5.0/103 kB\rProgress (2): 38/189 kB | 7.7/103 kB\rProgress (2): 41/189 kB | 7.7/103 kB\rProgress (2): 43/189 kB | 7.7/103 kB\rProgress (2): 43/189 kB | 10/103 kB \rProgress (2): 43/189 kB | 13/103 kB\rProgress (2): 46/189 kB | 13/103 kB\rProgress (2): 46/189 kB | 16/103 kB\rProgress (2): 49/189 kB | 16/103 kB\rProgress (2): 49/189 kB | 19/103 kB\rProgress (2): 51/189 kB | 19/103 kB\rProgress (2): 54/189 kB | 19/103 kB\rProgress (2): 58/189 kB | 19/103 kB\rProgress (2): 62/189 kB | 19/103 kB\rProgress (2): 67/189 kB | 19/103 kB\rProgress (2): 71/189 kB | 19/103 kB\rProgress (2): 75/189 kB | 19/103 kB\rProgress (2): 79/189 kB | 19/103 kB\rProgress (2): 81/189 kB | 19/103 kB\rProgress (2): 85/189 kB | 19/103 kB\rProgress (2): 85/189 kB | 21/103 kB\rProgress (2): 85/189 kB | 24/103 kB\rProgress (2): 85/189 kB | 27/103 kB\rProgress (2): 85/189 kB | 30/103 kB\rProgress (2): 85/189 kB | 32/103 kB\rProgress (2): 85/189 kB | 35/103 kB\rProgress (2): 85/189 kB | 38/103 kB\rProgress (2): 85/189 kB | 41/103 kB\rProgress (2): 85/189 kB | 43/103 kB\rProgress (2): 85/189 kB | 46/103 kB\rProgress (2): 85/189 kB | 49/103 kB\rProgress (2): 89/189 kB | 49/103 kB\rProgress (2): 89/189 kB | 52/103 kB\rProgress (2): 89/189 kB | 54/103 kB\rProgress (2): 89/189 kB | 57/103 kB\rProgress (2): 89/189 kB | 61/103 kB\rProgress (2): 89/189 kB | 65/103 kB\rProgress (2): 89/189 kB | 69/103 kB\rProgress (2): 93/189 kB | 69/103 kB\rProgress (2): 97/189 kB | 69/103 kB\rProgress (2): 101/189 kB | 69/103 kB\rProgress (2): 106/189 kB | 69/103 kB\rProgress (2): 110/189 kB | 69/103 kB\rProgress (2): 114/189 kB | 69/103 kB\rProgress (2): 118/189 kB | 69/103 kB\rProgress (2): 118/189 kB | 73/103 kB\rProgress (2): 122/189 kB | 73/103 kB\rProgress (2): 122/189 kB | 77/103 kB\rProgress (2): 126/189 kB | 77/103 kB\rProgress (2): 126/189 kB | 81/103 kB\rProgress (2): 130/189 kB | 81/103 kB\rProgress (2): 130/189 kB | 86/103 kB\rProgress (2): 134/189 kB | 86/103 kB\rProgress (2): 134/189 kB | 90/103 kB\rProgress (2): 134/189 kB | 94/103 kB\rProgress (2): 134/189 kB | 98/103 kB\rProgress (2): 134/189 kB | 102/103 kB\rProgress (2): 138/189 kB | 102/103 kB\rProgress (2): 142/189 kB | 102/103 kB\rProgress (2): 147/189 kB | 102/103 kB\rProgress (2): 149/189 kB | 102/103 kB\rProgress (2): 153/189 kB | 102/103 kB\rProgress (2): 155/189 kB | 102/103 kB\rProgress (2): 159/189 kB | 102/103 kB\rProgress (2): 163/189 kB | 102/103 kB\rProgress (2): 167/189 kB | 102/103 kB\rProgress (2): 172/189 kB | 102/103 kB\rProgress (2): 172/189 kB | 103 kB    \rProgress (2): 176/189 kB | 103 kB\rProgress (2): 180/189 kB | 103 kB\rProgress (2): 184/189 kB | 103 kB\rProgress (2): 188/189 kB | 103 kB\rProgress (2): 189 kB | 103 kB    \r                             \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.9.2/junit-platform-commons-1.9.2.jar (103 kB at 57 kB/s)\nDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.9.2/junit-platform-engine-1.9.2.jar (189 kB at 95 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.pom\nProgress (1): 3.0 kB\r                    \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.pom (3.0 kB at 23 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar\nProgress (1): 3.8/184 kB\rProgress (1): 7.8/184 kB\rProgress (1): 12/184 kB \rProgress (1): 16/184 kB\rProgress (1): 20/184 kB\rProgress (1): 24/184 kB\rProgress (1): 28/184 kB\rProgress (1): 32/184 kB\rProgress (1): 37/184 kB\rProgress (1): 41/184 kB\rProgress (1): 45/184 kB\rProgress (1): 49/184 kB\rProgress (1): 53/184 kB\rProgress (1): 57/184 kB\rProgress (1): 61/184 kB\rProgress (1): 65/184 kB\rProgress (1): 69/184 kB\rProgress (1): 71/184 kB\rProgress (1): 76/184 kB\rProgress (1): 80/184 kB\rProgress (1): 84/184 kB\rProgress (1): 88/184 kB\rProgress (1): 92/184 kB\rProgress (1): 96/184 kB\rProgress (1): 100/184 kB\rProgress (1): 104/184 kB\rProgress (1): 108/184 kB\rProgress (1): 112/184 kB\rProgress (1): 116/184 kB\rProgress (1): 121/184 kB\rProgress (1): 125/184 kB\rProgress (1): 129/184 kB\rProgress (1): 133/184 kB\rProgress (1): 137/184 kB\rProgress (1): 141/184 kB\rProgress (1): 145/184 kB\rProgress (1): 149/184 kB\rProgress (1): 153/184 kB\rProgress (1): 157/184 kB\rProgress (1): 162/184 kB\rProgress (1): 166/184 kB\rProgress (1): 170/184 kB\rProgress (1): 174/184 kB\rProgress (1): 178/184 kB\rProgress (1): 182/184 kB\rProgress (1): 184 kB    \r                    \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar (184 kB at 465 kB/s)\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  42.106 s\n[INFO] Finished at: 2026-07-06T13:40:43Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: \n[ERROR] \n[ERROR] Please refer to /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] There was an error in the forked process\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[ERROR] org.apache.maven.surefire.booter.SurefireBooterForkException: There was an error in the forked process\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.fork(ForkStarter.java:628)\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:285)\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:250)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeProvider(AbstractSurefireMojo.java:1203)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeAfterPreconditionsChecked(AbstractSurefireMojo.java:1055)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.execute(AbstractSurefireMojo.java:871)\n[ERROR] \tat org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)\n[ERROR] \tat org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)\n[ERROR] \tat org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)\n[ERROR] \tat org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)\n[ERROR] \tat org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)\n[ERROR] \tat org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)\n[ERROR] \tat org.apache.maven.cli.MavenCli.main(MavenCli.java:206)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n[ERROR] \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n[ERROR] \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:283)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:226)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:407)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:348)\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "ycleStarter.java:118)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)\n[ERROR] \tat org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)\n[ERROR] \tat org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)\n[ERROR] \tat org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)\n[ERROR] \tat org.apache.maven.cli.MavenCli.main(MavenCli.java:206)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n[ERROR] \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n[ERROR] \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:283)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:226)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:407)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:348)\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ],
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "execution_mode": "external_validation",
+    "base_url": "https://java-apex-backend.onrender.com/api/functional-runtime/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "message": "External validation (static_file_server server on https://java-apex-backend.onrender.com/api/functional-runtime/9e5fe0eb-72c1-4b31-99ab-2e8ba18a9dca): 1 tests run, 0 passed, 1 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "status": "failed",
+        "executed": false,
+        "message": "Remote Playwright service did not become ready before warmup timeout.",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "test"
+        ],
+        "exit_code": 143,
+        "timed_out": true,
+        "duration_sec": 121.001,
+        "output": "",
+        "output_tail": "",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": false
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 50.907,
+        "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] ------------------------< com.example:project >-------------------------\n[INFO] Building project 0.0.1-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\n[INFO] Copying 1 resource from src/main/resources to target/classes\n[INFO] Copying 0 resource from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\n[INFO] skip non existing resourceDirectory /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/src/test/resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  29.698 s\n[INFO] Finished at: 2026-07-06T13:39:39Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": " Copying 0 resource from src/main/resources to target/classes\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ project ---\n[INFO] skip non existing resourceDirectory /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/src/test/resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ project ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- surefire:3.1.2:test (default-test) @ project ---\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  29.698 s\n[INFO] Finished at: 2026-07-06T13:39:39Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: No tests matching pattern \"GeneratedMockMvcFunctionalTest\" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "/usr/local/bin/mvn",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 64.095,
+        "output": "refire/common-java5/3.1.2/common-java5-3.1.2.pom (2.8 kB at 14 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.1.2/surefire-junit-platform-3.1.2.jar\nProgress (1): 2.3/27 kB\rProgress (1): 5.0/27 kB\rProgress (1): 7.7/27 kB\rProgress (1): 10/27 kB \rProgress (1): 13/27 kB\rProgress (1): 16/27 kB\rProgress (1): 19/27 kB\rProgress (1): 21/27 kB\rProgress (1): 24/27 kB\rProgress (1): 27/27 kB\rProgress (1): 27 kB   \r                   \rDownloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit-platform/3.1.2/surefire-junit-platform-3.1.2.jar (27 kB at 68 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.1.2/common-java5-3.1.2.jar\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.9.2/junit-platform-engine-1.9.2.jar\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.9.2/junit-platform-commons-1.9.2.jar\nProgress (1): 2.3/18 kB\rProgress (1): 5.0/18 kB\rProgress (1): 7.7/18 kB\rProgress (1): 11/18 kB \rProgress (1): 15/18 kB\rProgress (1): 18 kB   \r                   \rDownloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.1.2/common-java5-3.1.2.jar (18 kB at 40 kB/s)\nProgress (1): 2.3/189 kB\rProgress (1): 5.0/189 kB\rProgress (1): 7.7/189 kB\rProgress (1): 10/189 kB \rProgress (1): 13/189 kB\rProgress (1): 16/189 kB\rProgress (1): 19/189 kB\rProgress (1): 21/189 kB\rProgress (1): 24/189 kB\rProgress (1): 27/189 kB\rProgress (1): 30/189 kB\rProgress (1): 32/189 kB\rProgress (2): 32/189 kB | 2.3/103 kB\rProgress (2): 35/189 kB | 2.3/103 kB\rProgress (2): 35/189 kB | 5.0/103 kB\rProgress (2): 38/189 kB | 5.0/103 kB\rProgress (2): 38/189 kB | 7.7/103 kB\rProgress (2): 41/189 kB | 7.7/103 kB\rProgress (2): 43/189 kB | 7.7/103 kB\rProgress (2): 43/189 kB | 10/103 kB \rProgress (2): 43/189 kB | 13/103 kB\rProgress (2): 46/189 kB | 13/103 kB\rProgress (2): 46/189 kB | 16/103 kB\rProgress (2): 49/189 kB | 16/103 kB\rProgress (2): 49/189 kB | 19/103 kB\rProgress (2): 51/189 kB | 19/103 kB\rProgress (2): 54/189 kB | 19/103 kB\rProgress (2): 58/189 kB | 19/103 kB\rProgress (2): 62/189 kB | 19/103 kB\rProgress (2): 67/189 kB | 19/103 kB\rProgress (2): 71/189 kB | 19/103 kB\rProgress (2): 75/189 kB | 19/103 kB\rProgress (2): 79/189 kB | 19/103 kB\rProgress (2): 81/189 kB | 19/103 kB\rProgress (2): 85/189 kB | 19/103 kB\rProgress (2): 85/189 kB | 21/103 kB\rProgress (2): 85/189 kB | 24/103 kB\rProgress (2): 85/189 kB | 27/103 kB\rProgress (2): 85/189 kB | 30/103 kB\rProgress (2): 85/189 kB | 32/103 kB\rProgress (2): 85/189 kB | 35/103 kB\rProgress (2): 85/189 kB | 38/103 kB\rProgress (2): 85/189 kB | 41/103 kB\rProgress (2): 85/189 kB | 43/103 kB\rProgress (2): 85/189 kB | 46/103 kB\rProgress (2): 85/189 kB | 49/103 kB\rProgress (2): 89/189 kB | 49/103 kB\rProgress (2): 89/189 kB | 52/103 kB\rProgress (2): 89/189 kB | 54/103 kB\rProgress (2): 89/189 kB | 57/103 kB\rProgress (2): 89/189 kB | 61/103 kB\rProgress (2): 89/189 kB | 65/103 kB\rProgress (2): 89/189 kB | 69/103 kB\rProgress (2): 93/189 kB | 69/103 kB\rProgress (2): 97/189 kB | 69/103 kB\rProgress (2): 101/189 kB | 69/103 kB\rProgress (2): 106/189 kB | 69/103 kB\rProgress (2): 110/189 kB | 69/103 kB\rProgress (2): 114/189 kB | 69/103 kB\rProgress (2): 118/189 kB | 69/103 kB\rProgress (2): 118/189 kB | 73/103 kB\rProgress (2): 122/189 kB | 73/103 kB\rProgress (2): 122/189 kB | 77/103 kB\rProgress (2): 126/189 kB | 77/103 kB\rProgress (2): 126/189 kB | 81/103 kB\rProgress (2): 130/189 kB | 81/103 kB\rProgress (2): 130/189 kB | 86/103 kB\rProgress (2): 134/189 kB | 86/103 kB\rProgress (2): 134/189 kB | 90/103 kB\rProgress (2): 134/189 kB | 94/103 kB\rProgress (2): 134/189 kB | 98/103 kB\rProgress (2): 134/189 kB | 102/103 kB\rProgress (2): 138/189 kB | 102/103 kB\rProgress (2): 142/189 kB | 102/103 kB\rProgress (2): 147/189 kB | 102/103 kB\rProgress (2): 149/189 kB | 102/103 kB\rProgress (2): 153/189 kB | 102/103 kB\rProgress (2): 155/189 kB | 102/103 kB\rProgress (2): 159/189 kB | 102/103 kB\rProgress (2): 163/189 kB | 102/103 kB\rProgress (2): 167/189 kB | 102/103 kB\rProgress (2): 172/189 kB | 102/103 kB\rProgress (2): 172/189 kB | 103 kB    \rProgress (2): 176/189 kB | 103 kB\rProgress (2): 180/189 kB | 103 kB\rProgress (2): 184/189 kB | 103 kB\rProgress (2): 188/189 kB | 103 kB\rProgress (2): 189 kB | 103 kB    \r                             \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.9.2/junit-platform-commons-1.9.2.jar (103 kB at 57 kB/s)\nDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.9.2/junit-platform-engine-1.9.2.jar (189 kB at 95 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.pom\nProgress (1): 3.0 kB\r                    \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.pom (3.0 kB at 23 kB/s)\nDownloading from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar\nProgress (1): 3.8/184 kB\rProgress (1): 7.8/184 kB\rProgress (1): 12/184 kB \rProgress (1): 16/184 kB\rProgress (1): 20/184 kB\rProgress (1): 24/184 kB\rProgress (1): 28/184 kB\rProgress (1): 32/184 kB\rProgress (1): 37/184 kB\rProgress (1): 41/184 kB\rProgress (1): 45/184 kB\rProgress (1): 49/184 kB\rProgress (1): 53/184 kB\rProgress (1): 57/184 kB\rProgress (1): 61/184 kB\rProgress (1): 65/184 kB\rProgress (1): 69/184 kB\rProgress (1): 71/184 kB\rProgress (1): 76/184 kB\rProgress (1): 80/184 kB\rProgress (1): 84/184 kB\rProgress (1): 88/184 kB\rProgress (1): 92/184 kB\rProgress (1): 96/184 kB\rProgress (1): 100/184 kB\rProgress (1): 104/184 kB\rProgress (1): 108/184 kB\rProgress (1): 112/184 kB\rProgress (1): 116/184 kB\rProgress (1): 121/184 kB\rProgress (1): 125/184 kB\rProgress (1): 129/184 kB\rProgress (1): 133/184 kB\rProgress (1): 137/184 kB\rProgress (1): 141/184 kB\rProgress (1): 145/184 kB\rProgress (1): 149/184 kB\rProgress (1): 153/184 kB\rProgress (1): 157/184 kB\rProgress (1): 162/184 kB\rProgress (1): 166/184 kB\rProgress (1): 170/184 kB\rProgress (1): 174/184 kB\rProgress (1): 178/184 kB\rProgress (1): 182/184 kB\rProgress (1): 184 kB    \r                    \rDownloaded from central: https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.10.1/junit-platform-launcher-1.10.1.jar (184 kB at 465 kB/s)\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  42.106 s\n[INFO] Finished at: 2026-07-06T13:40:43Z\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project project: \n[ERROR] \n[ERROR] Please refer to /tmp/migrations/migration_job_copies/0574170ab54242dc85ba6aef7ab1013f-original/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] There was an error in the forked process\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[ERROR] org.apache.maven.surefire.booter.SurefireBooterForkException: There was an error in the forked process\n[ERROR] com/example/project/ProjectApplicationTests has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.fork(ForkStarter.java:628)\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:285)\n[ERROR] \tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:250)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeProvider(AbstractSurefireMojo.java:1203)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeAfterPreconditionsChecked(AbstractSurefireMojo.java:1055)\n[ERROR] \tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.execute(AbstractSurefireMojo.java:871)\n[ERROR] \tat org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)\n[ERROR] \tat org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)\n[ERROR] \tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)\n[ERROR] \tat org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)\n[ERROR] \tat org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)\n[ERROR] \tat org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)\n[ERROR] \tat org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)\n[ERROR] \tat org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)\n[ERROR] \tat org.apache.maven.cli.MavenCli.main(MavenCli.java:206)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n[ERROR] \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n[ERROR] \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:283)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:226)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:407)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:348)\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "ycleStarter.java:118)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)\n[ERROR] \tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)\n[ERROR] \tat org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)\n[ERROR] \tat org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)\n[ERROR] \tat org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)\n[ERROR] \tat org.apache.maven.cli.MavenCli.main(MavenCli.java:206)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n[ERROR] \tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n[ERROR] \tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n[ERROR] \tat java.base/java.lang.reflect.Method.invoke(Method.java:569)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:283)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:226)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:407)\n[ERROR] \tat org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:348)\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ]
+  }
+}
